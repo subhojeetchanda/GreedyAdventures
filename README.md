@@ -50,4 +50,4 @@ Open [http://localhost:3000](http://localhost:3000) and click **Ask us anything*
 - **Verified data & contact details:** Confirm the `VERIFY` price/altitude discrepancies and fill in `human.phone` / `human.email` (`TODO`) in `lib/data.ts`.
 - **Durable database in production:** Configure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`; without them `lib/db.ts` uses an in-memory fallback array (`mem`) that does not persist across restarts or serverless invocations.
 - **Hardening & tests:** Add rate limiting on `/api/chat` and `/api/bookings`, an admin/view flow for saved bookings, and automated unit/integration tests.
-- **Submission artifacts:** Complete `ai-log/prompts.md` (unedited prompt history) and `ai-log/NOTES.md`, then deploy to Vercel for the live link.
+- **Final review & deploy:** Review `ai-log/NOTES.md` in your own words before the walkthrough call and verify the live Vercel deployment URL.
