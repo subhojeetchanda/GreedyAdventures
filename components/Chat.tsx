@@ -109,7 +109,10 @@ export default function Chat() {
   useEffect(() => { const f = () => location.hash === "#chat" && setOpen(true); f(); addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
   useEffect(() => { if (open && msgsRef.current) msgsRef.current.scrollTop = msgsRef.current.scrollHeight; }, [open, messages, status]);
   return <>
-    <button className="fab" onClick={() => setOpen(!open)}>{open ? "Close" : "Ask us anything"}</button>
+    <button className="fab" onClick={() => setOpen(!open)}>
+      {!open && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>}
+      {open ? "Close" : "Ask us anything"}
+    </button>
     {open && <div className="panel">
       <div className="msgs" ref={msgsRef}>
         {messages.length === 0 && <p className="muted">Nervous? Good. Ask me anything about your first jump, or tell me where you’d like to go.</p>}
