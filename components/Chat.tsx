@@ -80,7 +80,7 @@ function Cards({ items }: { items: Pkg[] }) {
 }
 function Gallery({ items }: { items: Media[] }) {
   return <div className="stack">{items.map(m => <figure key={m.id}>
-    {m.type === "video" ? <video src={m.src} controls playsInline /> : <img src={m.src} alt={m.caption} onError={e => { e.currentTarget.style.display = "none"; }} />}
+    {m.type === "video" ? <video src={m.src} poster={m.poster} controls playsInline preload="metadata" /> : <img src={m.src} alt={m.caption} onError={e => { e.currentTarget.style.display = "none"; }} />}
     <figcaption>{m.caption}</figcaption></figure>)}</div>;
 }
 function Booking({ pkg }: { pkg: Pkg }) {

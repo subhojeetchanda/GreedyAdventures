@@ -47,7 +47,6 @@ Open [http://localhost:3000](http://localhost:3000) and click **Ask us anything*
 
 ## Missing / next
 
-- **Media assets (`public/photos/`, `public/videos/`):** Image and video paths are wired in `lib/data.ts` (and missing images hide gracefully in `Chat.tsx`), but the downloaded site photos/videos still need to be placed in `public/`.
 - **Verified data & contact details:** Confirm the `VERIFY` price/altitude discrepancies and fill in `human.phone` / `human.email` (`TODO`) in `lib/data.ts`.
 - **Durable database in production:** Configure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`; without them `lib/db.ts` uses an in-memory fallback array (`mem`) that does not persist across restarts or serverless invocations.
 - **Hardening & tests:** Add rate limiting on `/api/chat` and `/api/bookings`, an admin/view flow for saved bookings, and automated unit/integration tests.
